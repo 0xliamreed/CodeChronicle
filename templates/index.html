@@ -1,0 +1,52 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>CodeChronicle Timeline</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 24px; }
+    h1 { font-size: 20px; }
+    .repo { margin: 16px 0; }
+    .day { display: inline-block; width: 10px; height: 10px; margin: 1px; background: #eee; }
+    .day[data-c>0] { background: #9be9a8; }
+    .day[data-c>2] { background: #40c463; }
+    .day[data-c>5] { background: #30a14e; }
+    .day[data-c>10] { background: #216e39; }
+    .row { display: flex; align-items: center; }
+    .name { width: 160px; font-weight: 600; }
+  </style>
+  <script>
+    function daysRange(start, end) {
+      const arr = [];
+      let cur = new Date(start);
+      while (cur <= end) { arr.push(cur.toISOString().slice(0,10)); cur = new Date(cur.getTime()+86400000); }
+      return arr;
+    }
+    function mount() {
+      const data = JSON.parse(document.getElementById('data').textContent);
+      const container = document.getElementById('container');
+      const allDays = Object.values(data).flatMap(x => Object.keys(x));
+      if (allDays.length === 0) return;
+      const min = new Date(Math.min(...allDays.map(d=>new Date(d))));
+      const max = new Date(Math.max(...allDays.map(d=>new Date(d))));
+      const days = daysRange(min, max);
+      for (const [repo, perDay] of Object.entries(data)) {
+        const row = document.createElement('div'); row.className='row repo';
+        const name = document.createElement('div'); name.className='name'; name.textContent = repo;
+        row.appendChild(name);
+        for (const d of days) {
+          const c = perDay[d] || 0; const el = document.createElement('div'); el.className='day'; el.dataset.c=c; el.title = `${repo} ${d}: ${c}`; row.appendChild(el);
+        }
+        container.appendChild(row);
+      }
+    }
+    window.addEventListener('DOMContentLoaded', mount);
+  </script>
+</head>
+<body>
+  <h1>CodeChronicle Timeline</h1>
+  <div id="container"></div>
+  <script id="data" type="application/json">{{ data | tojson }}</script>
+</body>
+</html>
+

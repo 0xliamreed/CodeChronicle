@@ -1,0 +1,9 @@
+# Byte-compiled
+# caches and venvs
+.claude
+CLAUDE.md
+AGENTS.md
+# Local data
+.healthharbor/
+__pycache__/
+.venv/
