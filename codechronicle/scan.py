@@ -7,6 +7,8 @@ from typing import Dict, Iterable, List
 
 from git import Repo, InvalidGitRepositoryError, NoSuchPathError
 
+MAX_COMMITS_PER_REPO = 3000
+
 
 @dataclass
 class CommitInfo:
@@ -37,7 +39,7 @@ def scan_repos(roots: Iterable[str]) -> List[CommitInfo]:
         except (InvalidGitRepositoryError, NoSuchPathError):
             continue
         try:
-            for c in repo.iter_commits(max_count=2000):
+            for c in repo.iter_commits(max_count=MAX_COMMITS_PER_REPO):
                 commits.append(CommitInfo(repo=repo_path.name, date=datetime.fromtimestamp(c.committed_date)))
         except Exception:
             # Skip repos with odd histories
@@ -52,4 +54,3 @@ def aggregate(commits: List[CommitInfo]) -> Dict[str, Dict[str, int]]:
         agg.setdefault(c.repo, {})
         agg[c.repo][day] = agg[c.repo].get(day, 0) + 1
     return agg
-
