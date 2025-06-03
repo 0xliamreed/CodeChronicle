@@ -7,7 +7,7 @@ This is intentionally lightweight: a CLI in Python, a tiny HTML page, and room t
 ## Goals
 - Index one or more folders for git repos
 - Aggregate commit counts by day and repo
-- Output `dist/index.html` with a simple timeline
+- Output `dist/index.html` with a simple timeline heatmap
 
 ## Quick Start
 ```
@@ -19,5 +19,4 @@ open dist/index.html
 ```
 
 ## Status
-Early scaffolding. Expect rough edges.
-
+Early scaffolding. Expect rough edges. Feedback welcome.
